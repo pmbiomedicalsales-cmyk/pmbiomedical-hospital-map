@@ -5,44 +5,50 @@
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#07101a;color:#fff;font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
- font-size:clamp(20px,calc(100vw/96),44px);-webkit-user-select:none;user-select:none;overscroll-behavior:none}
-#app{position:fixed;inset:0;display:grid;grid-template-rows:auto 1fr;grid-template-columns:minmax(19rem,29rem) 1fr}
-header{grid-column:1/3;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.35rem 1rem;background:#0d1f33;border-bottom:3px solid #1f4a78;min-height:4.1rem}
-header h1{margin:0;font-size:1.75rem;font-weight:800;letter-spacing:.2px;white-space:nowrap}
-header .sub{font-size:.8rem;color:#9fb6cf;margin-top:.1rem}
-#counts{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;justify-content:flex-end}
-.chip{display:flex;align-items:center;gap:.4rem;background:#14293f;border:2px solid #2b4a6b;border-radius:.6rem;padding:.2rem .7rem;font-size:1rem;font-weight:700;white-space:nowrap}
-.chip b{font-size:1.35rem}
-.dot{display:inline-block;width:1rem;height:1rem;border-radius:50%;border:2px solid #000;flex:none}
+ font-size:clamp(14px,calc(1.4vw + .25vh),72px);-webkit-user-select:none;user-select:none;overscroll-behavior:none}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;min-height:0;min-width:0}
+#top{flex:0 1 auto;max-height:48%;min-height:0;overflow:auto;background:#0d1f33;display:flex;flex-direction:column;border-bottom:3px solid #1f4a78;scrollbar-color:#3c6590 #0d1f33}
+header{flex:0 0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.3rem 1rem;padding:.3rem 1rem .2rem}
+header .titles{flex:1 1 16rem;min-width:0}
+header h1{margin:0;font-size:clamp(1.15rem,2.1vw,1.8rem);font-weight:800;letter-spacing:.2px;line-height:1.15}
+header .sub{font-size:.68rem;color:#9fb6cf;margin-top:.1rem;line-height:1.25}
+#counts{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;justify-content:flex-end;flex:0 1 auto}
+.chip{display:flex;align-items:center;gap:.4rem;background:#14293f;border:2px solid #2b4a6b;border-radius:.6rem;padding:.15rem .65rem;font-size:.95rem;font-weight:700;white-space:nowrap}
+.chip b{font-size:1.25rem}
+.dot{display:inline-block;width:.9rem;height:.9rem;border-radius:50%;border:2px solid #000;flex:none}
 .dot.g{background:#19e36a}.dot.r{background:#ff3b3b}
-aside{background:#0d1f33;border-right:3px solid #1f4a78;padding:.6rem .7rem;display:flex;flex-direction:column;gap:.5rem;overflow-y:auto;min-height:0}
-aside h2{margin:.1rem 0 0;font-size:.8rem;text-transform:uppercase;letter-spacing:1.5px;color:#8fb0d2;font-weight:700}
-.row{display:flex;gap:.4rem}
-button{font:inherit;color:#fff;background:#1a3552;border:2px solid #3c6590;border-radius:.6rem;cursor:pointer;min-height:3.2rem;padding:.2rem .5rem;touch-action:manipulation;text-align:center}
+#chrome{flex:0 1 auto;min-height:0;padding:.15rem .7rem .45rem;display:flex;flex-direction:column;gap:.3rem}
+#filters{display:flex;flex-wrap:wrap;gap:.45rem .8rem;align-items:flex-end}
+.block{display:flex;flex-direction:column;gap:.25rem;min-width:0;flex:0 1 auto}
+.block.search{flex:1 1 16rem;max-width:28rem}
+#chrome h2{margin:0;font-size:.72rem;text-transform:uppercase;letter-spacing:1.5px;color:#8fb0d2;font-weight:700}
+.row{display:flex;gap:.4rem;align-items:stretch}
+button{font:inherit;color:#fff;background:#1a3552;border:2px solid #3c6590;border-radius:.55rem;cursor:pointer;min-height:2.55rem;padding:.2rem .55rem;touch-action:manipulation;text-align:center}
 button:active{background:#2a5688}
 button.on{background:#fff;color:#06121e;border-color:#fff;font-weight:800}
-.seg button{flex:1;font-weight:700;font-size:1rem}
+.seg{display:flex;width:100%;max-width:32rem;min-width:16rem}
+.seg button{flex:1 1 0;font-weight:700;font-size:.95rem;height:2.6rem;max-height:2.6rem;min-height:2.6rem}
 .seg button.g.on{background:#19e36a;border-color:#19e36a}
 .seg button.r.on{background:#ff5252;border-color:#ff5252;color:#fff}
-#reps{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}
-#reps button{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;min-height:3.7rem;font-size:.95rem;font-weight:700}
-#reps button small{font-size:.75rem;font-weight:600;opacity:.9}
-#reps button.all{grid-column:1/3;flex-direction:row;gap:.8rem;font-size:1.1rem}
+#reps{display:flex;flex-wrap:wrap;gap:.3rem}
+#reps button{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;min-height:2.35rem;font-size:.85rem;font-weight:700;flex:1 1 8rem;max-width:20rem;padding:.2rem .4rem}
+#reps button small{font-size:.7rem;font-weight:600;opacity:.9}
+#reps button.all{flex:1 1 12rem;flex-direction:row;gap:.7rem;font-size:1.05rem}
 #reps button .gc{color:#19e36a;font-weight:800}
 #reps button.on .gc{color:#04883a}
-#q{flex:1;min-width:0;font:inherit;min-height:3.2rem;border-radius:.6rem;border:2px solid #3c6590;background:#07101a;color:#fff;padding:0 .8rem;-webkit-user-select:text;user-select:text}
+#q{flex:1;min-width:0;font:inherit;min-height:2.55rem;border-radius:.55rem;border:2px solid #3c6590;background:#07101a;color:#fff;padding:0 .8rem;-webkit-user-select:text;user-select:text}
 #q::placeholder{color:#7f9bb8}
-#clr{width:3.2rem;flex:none;font-size:1.3rem;font-weight:800}
-#legend{font-size:.72rem;line-height:1.3;color:#c5d6e8;background:#0a1828;border:1px solid #2b4a6b;border-radius:.5rem;padding:.4rem .6rem;margin-top:auto}
-#legend div{display:flex;gap:.5rem;align-items:flex-start;margin:.12rem 0}
-#legend .dot{margin-top:.1rem;width:.85rem;height:.85rem}
-#mapwrap{position:relative;min-height:0;min-width:0;background:#07101a}
+#clr{width:2.55rem;flex:none;font-size:1.3rem;font-weight:800}
+#legend{flex:1 1 16rem;font-size:.66rem;line-height:1.3;color:#c5d6e8;background:#0a1828;border:1px solid #2b4a6b;border-radius:.5rem;padding:.3rem .55rem;margin:0}
+#legend div{display:flex;gap:.45rem;align-items:flex-start;margin:.08rem 0}
+#legend .dot{margin-top:.12rem;width:.8rem;height:.8rem}
+#mapwrap{flex:1 1 auto;min-height:52vh;min-width:0;position:relative;overflow:hidden;background:#07101a}
 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
-#ctrl{position:absolute;left:.8rem;bottom:.8rem;display:flex;flex-direction:row;gap:.5rem}
-#ctrl button{width:3.6rem;height:3.6rem;font-size:2rem;font-weight:800;background:#0d1f33ee;padding:0;line-height:1}
-#ctrl button.wide{width:auto;font-size:1rem;padding:0 1rem;font-weight:700}
-#hint{position:absolute;left:13.2rem;bottom:.8rem;font-size:.75rem;color:#8fb0d2;background:#07101acc;padding:.25rem .6rem;border-radius:.4rem;pointer-events:none}
-#panel{position:absolute;top:.6rem;right:.6rem;max-height:calc(100% - 1.2rem);width:min(27rem,60%);background:#0d1f33f6;border:3px solid #3c6590;border-radius:.9rem;display:none;flex-direction:column;overflow:hidden;box-shadow:0 .5rem 2rem #000a}
+#ctrl{position:absolute;left:.7rem;bottom:.7rem;display:flex;flex-direction:row;flex-wrap:wrap;gap:.4rem;max-width:calc(100% - 1.4rem);z-index:2}
+#ctrl button{width:3.4rem;height:3.4rem;min-height:0;font-size:1.9rem;font-weight:800;background:#0d1f33ee;padding:0;line-height:1}
+#ctrl button.wide{width:auto;font-size:.95rem;padding:0 1rem;font-weight:700}
+#hint{position:absolute;left:.7rem;bottom:4.4rem;font-size:.7rem;color:#8fb0d2;background:#07101acc;padding:.25rem .6rem;border-radius:.4rem;pointer-events:none;max-width:calc(100% - 1.4rem);z-index:2}
+#panel{position:absolute;top:.6rem;right:.6rem;max-height:calc(100% - 1.2rem);width:min(27rem,92%);background:#0d1f33f6;border:3px solid #3c6590;border-radius:.9rem;display:none;flex-direction:column;overflow:hidden;box-shadow:0 .5rem 2rem #000a;z-index:3}
 #panel.show{display:flex}
 #ph{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.5rem .6rem .5rem .9rem;border-bottom:2px solid #2b4a6b;font-size:.85rem;color:#9fb6cf;font-weight:700;text-transform:uppercase;letter-spacing:1px}
 #px{width:3.2rem;height:3.2rem;font-size:1.6rem;font-weight:800;padding:0;flex:none}
@@ -58,26 +64,33 @@ dt{color:#8fb0d2;font-weight:600}dd{margin:0;font-weight:700;overflow-wrap:anywh
 .lrow .t{flex:1;min-width:0}.lrow .n{font-weight:800;line-height:1.15}.lrow .s{font-size:.78rem;color:#b5c9de}
 .back{margin-bottom:.6rem;min-height:3rem;font-weight:700}
 .zin{width:100%;font-weight:800;margin:.1rem 0 .6rem;background:#1f4a78}
-#toast{position:absolute;left:50%;top:1rem;transform:translateX(-50%);background:#0d1f33ee;border:2px solid #3c6590;border-radius:.6rem;padding:.4rem 1rem;font-size:.9rem;display:none;pointer-events:none}
+#toast{position:absolute;left:50%;top:1rem;transform:translateX(-50%);background:#0d1f33ee;border:2px solid #3c6590;border-radius:.6rem;padding:.4rem 1rem;font-size:.9rem;display:none;pointer-events:none;z-index:3}
 </style></head><body>
 <div id="app">
+<div id="top">
 <header>
- <div><h1>PM BioMedical US Hospital Accounts</h1><div class="sub">Source: PM BioMedical CRM, live export Dec 3, 2026, 7:57 AM PT (read-only) &middot; one pin per CRM account</div></div>
+ <div class="titles"><h1>PM BioMedical US Hospital Accounts</h1><div class="sub">Source: PM BioMedical CRM, live export Dec 3, 2026, 7:57 AM PT (read-only) &middot; one pin per CRM account</div></div>
  <div id="counts"></div>
 </header>
-<aside>
- <h2>Show</h2>
- <div class="row seg" id="seg"><button data-m="both" class="on">Both</button><button data-m="green" class="g">Green only</button><button data-m="red" class="r">Red only</button></div>
- <h2>Search</h2>
- <div class="row"><input id="q" type="search" placeholder="Hospital, city or state" autocomplete="off" spellcheck="false"><button id="clr" aria-label="Clear search">&times;</button></div>
- <h2>Sales rep</h2>
- <div id="reps"></div>
- <div id="legend">
-  <div><span class="dot g"></span><span><b>Green</b> = PM BioMedical is the vendor/supplier (account status <b>Active</b>)</span></div>
-  <div><span class="dot r"></span><span><b>Red</b> = all other accounts (Not Active, Permanently Closed, Stopped Doing Business, On Credit Hold)</span></div>
-  <div><span style="width:.85rem;flex:none"></span><span>Some pins sit at the city center (no hospital match). The detail panel says so. Pins in stacks are fanned out slightly.</span></div>
+<div id="chrome">
+ <div id="filters">
+  <div class="block"><h2>Show</h2>
+   <div class="row seg" id="seg"><button data-m="both" class="on">Both</button><button data-m="green" class="g">Green only</button><button data-m="red" class="r">Red only</button></div>
+  </div>
+  <div class="block search"><h2>Search</h2>
+   <div class="row"><input id="q" type="search" placeholder="Hospital, city or state" autocomplete="off" spellcheck="false"><button id="clr" aria-label="Clear search">&times;</button></div>
+  </div>
+  <div id="legend">
+   <div><span class="dot g"></span><span><b>Green</b> = PM BioMedical is the vendor/supplier (account status <b>Active</b>)</span></div>
+   <div><span class="dot r"></span><span><b>Red</b> = all other accounts (Not Active, Permanently Closed, Stopped Doing Business, On Credit Hold)</span></div>
+   <div><span style="width:.8rem;flex:none"></span><span>Some pins sit at the city center (no hospital match). The detail panel says so. Pins in stacks are fanned out slightly.</span></div>
+  </div>
  </div>
-</aside>
+ <div class="block"><h2>Sales rep</h2>
+  <div id="reps"></div>
+ </div>
+</div>
+</div>
 <div id="mapwrap">
  <canvas id="c"></canvas>
  <div id="ctrl"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">&minus;</button><button id="zr" class="wide">Reset view</button></div>
@@ -107,8 +120,8 @@ const REG={
  L48:{f:albers(29.5,45.5,38.7,-96),s:1,label:null},
  AK:{f:albers(55,65,50,-154),s:.33,label:'Alaska',fix:l=>l>0?l-360:l},
  HI:{f:equi(-157,20.5),s:1.5,label:'Hawaii'},
- CAR:{f:equi(-66,18.2),s:3.5,label:'Puerto Rico & U.S. Virgin Islands'},
- GM:{f:equi(145.3,16.5),s:1.2,label:'Guam & N. Mariana Is.'},
+ CAR:{f:equi(-66,18.2),s:3.5,label:'Puerto Rico & USVI'},
+ GM:{f:equi(145.3,16.5),s:1.2,label:'Guam & N. Marianas'},
  AS:{f:equi(-170.7,-14.3),s:2.6,label:'American Samoa'}
 };
 const regOf=st=>st==='AK'?'AK':st==='HI'?'HI':(st==='PR'||st==='VI')?'CAR':(st==='GU'||st==='MP')?'GM':st==='AS'?'AS':'L48';
@@ -119,18 +132,37 @@ const bb={};
 for(const st in BASE){const r=regOf(st);bb[r]=bb[r]||[1e9,-1e9,1e9,-1e9];
  for(const ring of BASE[st])for(let i=0;i<ring.length;i+=2){const p=raw(r,ring[i],ring[i+1]);const b=bb[r];if(p[0]<b[0])b[0]=p[0];if(p[0]>b[1])b[1]=p[0];if(p[1]<b[2])b[2]=p[1];if(p[1]>b[3])b[3]=p[1];}}
 const L=bb.L48,LW=L[1]-L[0],LH=L[3]-L[2];
-/* placement of inset centers (world units), relative to lower-48 box */
-const PLACE={L48:[(L[0]+L[1])/2,(L[2]+L[3])/2],
- AK:[L[0]+.085*LW,L[3]-.02*LH],HI:[L[0]+.375*LW,L[3]+.06*LH],
- GM:[L[0]+.55*LW,L[3]+.07*LH],AS:[L[0]+.675*LW,L[3]+.11*LH],CAR:[L[0]+.885*LW,L[3]+.075*LH]};
-const off={};
-for(const r in REG){const b=bb[r];off[r]=[PLACE[r][0]-(b[0]+b[1])/2,PLACE[r][1]-(b[2]+b[3])/2]}
+/* Pack insets in a right-hand column so the composition is wide enough to fill a TV map box, without overlapping the lower 48 or each other. */
+const INSET_ORDER=['AK','HI','CAR','GM','AS'];
+const PAD=10,LABEL_H=30,GAP=12,COL_GAP=26;
+function frameWH(r){const b=bb[r];return{w:b[1]-b[0]+2*PAD,h:b[3]-b[2]+2*PAD}}
+function stackH(){return INSET_ORDER.reduce((a,r)=>a+frameWH(r).h+LABEL_H,0)+GAP*(INSET_ORDER.length-1)}
+let pack=(()=>{const sumH=INSET_ORDER.reduce((a,r)=>a+frameWH(r).h,0);const extra=LABEL_H*INSET_ORDER.length+GAP*(INSET_ORDER.length-1);return Math.min(1,Math.max(.35,(LH-extra)/sumH))})();
+if(pack<1){
+  for(const r of INSET_ORDER)REG[r].s*=pack;
+  for(const r of INSET_ORDER)bb[r]=[1e9,-1e9,1e9,-1e9];
+  for(const st in BASE){const r=regOf(st);if(r==='L48')continue;
+   for(const ring of BASE[st])for(let i=0;i<ring.length;i+=2){const p=raw(r,ring[i],ring[i+1]);const b=bb[r];if(p[0]<b[0])b[0]=p[0];if(p[0]>b[1])b[1]=p[0];if(p[1]<b[2])b[2]=p[1];if(p[1]>b[3])b[3]=p[1];}}
+}
+const colW=Math.max.apply(null,INSET_ORDER.map(r=>frameWH(r).w));
+const colX=L[1]+COL_GAP;
+const stk=stackH();
+const off={L48:[0,0]};
+let yCursor=L[2]+(LH-stk)/2;
+const FR=[];
+for(const r of INSET_ORDER){
+  const f=frameWH(r),b=bb[r];
+  const x0=colX,x1=colX+colW;
+  const y0=yCursor+LABEL_H,y1=y0+f.h;
+  const geoCx=(b[0]+b[1])/2,geoCy=(b[2]+b[3])/2;
+  off[r]=[(x0+x1)/2-geoCx,(y0+y1)/2-geoCy];
+  FR.push({r,label:REG[r].label,x0,x1,y0,y1});
+  yCursor=y1+GAP;
+}
 function proj(st,lon,lat){const r=regOf(st);const p=raw(r,lon,lat);return[p[0]+off[r][0],p[1]+off[r][1]]}
 /* basemap in world coords */
 const POLY=[];
 for(const st in BASE){const r=regOf(st);for(const ring of BASE[st]){const a=new Float32Array(ring.length);for(let i=0;i<ring.length;i+=2){const p=proj(st,ring[i],ring[i+1]);a[i]=p[0];a[i+1]=p[1]}POLY.push({st,a,r})}}
-const FR=[];const PAD=14;
-for(const r in REG){if(!REG[r].label)continue;const b=bb[r],o=off[r];FR.push({r,label:REG[r].label,x0:b[0]+o[0]-PAD,x1:b[1]+o[0]+PAD,y0:b[2]+o[1]-PAD,y1:b[3]+o[1]+PAD})}
 /* state label anchors (largest ring bbox center) for lower 48 */
 const SKIP=new Set(['DC','RI','DE','CT','NJ','MD','MA','NH','VT','HI','PR','VI','GU','MP','AS']);
 const LAB=[];
@@ -139,9 +171,9 @@ const LAB=[];
 /* pins */
 const PX=new Float32Array(N),PY=new Float32Array(N),IS_G=new Uint8Array(N);
 for(let i=0;i<N;i++){const p=P[i];const w=proj(p[2],p[8],p[7]);PX[i]=w[0];PY[i]=w[1];IS_G[i]=p[3]==='Active'?1:0}
-let WB=[1e9,-1e9,1e9,-1e9];
-for(const f of FR){WB=[Math.min(WB[0],f.x0),Math.max(WB[1],f.x1),Math.min(WB[2],f.y0),Math.max(WB[3],f.y1)]}
-WB=[Math.min(WB[0],L[0]+off.L48[0]),Math.max(WB[1],L[1]+off.L48[0]),Math.min(WB[2],L[2]+off.L48[1]),Math.max(WB[3],L[3]+off.L48[1])];
+const MARG=10;
+let WB=[L[0]-MARG,colX+colW+MARG,L[2]-MARG,L[3]+MARG];
+for(const f of FR){WB=[Math.min(WB[0],f.x0-MARG),Math.max(WB[1],f.x1+MARG),Math.min(WB[2],f.y0-LABEL_H-MARG),Math.max(WB[3],f.y1+MARG)]}
 /* ---------- state ---------- */
 let rep=-1,mode='both',query='',vis=[],sel=-1,listMode=null,prevList=null;
 let k=1,tx=0,ty=0,k0=1;
@@ -215,11 +247,18 @@ function showResults(q){const ids=vis.slice();ids.sort((a,b)=>(IS_G[b]-IS_G[a])|
  const extra='<div style="margin-bottom:.5rem;font-weight:700">'+fmt(ids.length)+' match'+(ids.length===1?'':'es')+(ids.length>40?' (first 40 shown, green first)':'')+'</div>';
  showList(top,'Search results',extra,'search')}
 /* ---------- view ---------- */
-function resize(){const r=cv.getBoundingClientRect();dpr=Math.min(window.devicePixelRatio||1,3);W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
- ui=Math.max(1,parseFloat(getComputedStyle(document.documentElement).fontSize)/20);const old=k0;fit0();if(!inited){reset(true);inited=true}else{const f=k0/old;k*=f;tx*=f;ty*=f}draw()}
-let inited=false;
-const BOT=96;function fit0(){const m=24*ui;k0=Math.min((W-2*m)/(WB[1]-WB[0]),(H-m-BOT*ui)/(WB[3]-WB[2]))}
-function reset(now){const kk=k0,cx=(WB[0]+WB[1])/2,cy=(WB[2]+WB[3])/2;const t={k:kk,tx:W/2-cx*kk,ty:(24*ui+(H-BOT*ui))/2-cy*kk};if(now){k=t.k;tx=t.tx;ty=t.ty}else tween(t)}
+function resize(){const r=cv.getBoundingClientRect();const ndpr=Math.min(window.devicePixelRatio||1,3);const nw=r.width,nh=r.height;
+ if(nw<2||nh<2)return;
+ if(inited&&Math.abs(nw-W)<0.5&&Math.abs(nh-H)<0.5&&ndpr===dpr)return;
+ const oldW=W,oldH=H,oldK=k,oldTx=tx,oldTy=ty,oldK0=k0;
+ dpr=ndpr;W=nw;H=nh;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+ ui=Math.max(1,parseFloat(getComputedStyle(document.documentElement).fontSize)/20);fit0();
+ if(!inited||atHome){reset(true);inited=true}
+ else{const cx=(oldW/2-oldTx)/oldK,cy=(oldH/2-oldTy)/oldK;k=oldK*(k0/oldK0);tx=W/2-cx*k;ty=H/2-cy*k}
+ draw()}
+let inited=false,atHome=true;
+function fit0(){const m=16*ui;k0=Math.min((W-2*m)/(WB[1]-WB[0]),(H-2*m)/(WB[3]-WB[2]))}
+function reset(now){atHome=true;const kk=k0,cx=(WB[0]+WB[1])/2,cy=(WB[2]+WB[3])/2;const t={k:kk,tx:W/2-cx*kk,ty:H/2-cy*kk};if(now){k=t.k;tx=t.tx;ty=t.ty}else tween(t)}
 let anim=null;
 function tween(t){const s={k,tx,ty},t0=performance.now(),D=280;cancelAnimationFrame(anim);
  const step=now=>{let u=Math.min(1,(now-t0)/D);u=1-Math.pow(1-u,3);
@@ -233,14 +272,14 @@ function clampView(){const z=k/k0;if(k<k0*0.9){const f=k0*0.9/k;}
  const cx=(W/2-tx)/k,cy=(H/2-ty)/k;const pad=40;
  const ncx=Math.min(WB[1]+pad,Math.max(WB[0]-pad,cx)),ncy=Math.min(WB[3]+pad,Math.max(WB[2]-pad,cy));tx=W/2-ncx*k;ty=H/2-ncy*k}
 const ZMAX=900;
-function zoomAt(sx,sy,f,animate){let nk=Math.min(k0*ZMAX,Math.max(k0*0.85,k*f));f=nk/k;const t={k:nk,tx:sx-(sx-tx)*f,ty:sy-(sy-ty)*f};if(animate)tween(t);else{k=t.k;tx=t.tx;ty=t.ty;clampView();draw()}}
+function zoomAt(sx,sy,f,animate){atHome=false;let nk=Math.min(k0*ZMAX,Math.max(k0*0.85,k*f));f=nk/k;const t={k:nk,tx:sx-(sx-tx)*f,ty:sy-(sy-ty)*f};if(animate)tween(t);else{k=t.k;tx=t.tx;ty=t.ty;clampView();draw()}}
 function focusOn(i,zoom){const sx=PX[i]*k+tx,sy=PY[i]*k+ty;const pw=$('panel').classList.contains('show')?$('panel').getBoundingClientRect().width+20*ui:0;
  let nk=k;if(zoom&&k/k0<12)nk=k0*14;
  const f=nk/k;const wx=PX[i],wy=PY[i];const tgtX=(W-pw)/2,tgtY=H/2;
  if(zoom||sx>W-pw-40*ui||sx<40*ui||sy<40*ui||sy>H-40*ui)tween({k:nk,tx:tgtX-wx*nk,ty:tgtY-wy*nk})}
 /* ---------- drawing ---------- */
 const C_G='#19e36a',C_R='#ff3b3b';
-function pinR(){const z=k/k0;return ui*Math.min(15,4.6+1.55*Math.log2(Math.max(1,z)))}
+function pinR(){const z=k/k0;const short=Math.min(W,H);const base=Math.max(2.4,Math.min(short*0.007,12));return Math.min(18,base*(1+0.55*Math.log2(Math.max(1,z))))}
 function draw(){if(!W)return;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#07101a';ctx.fillRect(0,0,W,H);
  /* frames */
  ctx.lineJoin='round';
@@ -254,15 +293,20 @@ function draw(){if(!W)return;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#0
  ctx.fillStyle='#8fb0d2';ctx.textAlign='center';ctx.textBaseline='middle';
  const z=k/k0;
  if(z<9){ctx.font='700 '+Math.round(Math.min(26,13+z*3)*ui)+'px sans-serif';ctx.globalAlpha=Math.max(.0,Math.min(.75,1.1-z/9));for(const l of LAB)ctx.fillText(l[0],l[1]*k+tx,l[2]*k+ty);ctx.globalAlpha=1}
- ctx.font='700 '+Math.round(15*ui)+'px sans-serif';ctx.textAlign='left';ctx.textBaseline='top';ctx.fillStyle='#a9c3de';
- for(const f of FR)ctx.fillText(f.label,f.x0*k+tx+8*ui,f.y0*k+ty+6*ui);
+ ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.fillStyle='#a9c3de';
+ for(const f of FR){const maxW=Math.max(24,(f.x1-f.x0)*k-8);const band=Math.max(10,LABEL_H*k-4);let fs=Math.min(12.5*ui,band*0.75);
+  ctx.font='700 '+Math.round(fs)+'px sans-serif';
+  while(fs>8&&ctx.measureText(f.label).width>maxW){fs-=0.5;ctx.font='700 '+Math.round(fs)+'px sans-serif'}
+  ctx.fillText(f.label,f.x0*k+tx+6,f.y0*k+ty-Math.max(3,band*0.18))}
  /* pins */
  const r=pinR();const m=r+4;const xs=[],ys=[];
+ const stroke=Math.max(1,Math.min(1.5,r*0.28));
  for(const pass of [0,1]){ctx.beginPath();let any=false;
   for(let n=0;n<vis.length;n++){const i=vis[n];if(IS_G[i]!==pass)continue;const x=PX[i]*k+tx,y=PY[i]*k+ty;if(x<-m||y<-m||x>W+m||y>H+m)continue;ctx.moveTo(x+r,y);ctx.arc(x,y,r,0,6.2832);any=true}
-  if(!any)continue;ctx.fillStyle=pass?C_G:C_R;ctx.fill();ctx.lineWidth=Math.max(1,1.3*ui);ctx.strokeStyle='rgba(0,0,0,.8)';ctx.stroke()}
- if(sel>=0){const x=PX[sel]*k+tx,y=PY[sel]*k+ty;ctx.beginPath();ctx.arc(x,y,r+9*ui,0,6.2832);ctx.lineWidth=5*ui;ctx.strokeStyle='#000';ctx.stroke();ctx.lineWidth=3*ui;ctx.strokeStyle='#fff';ctx.stroke();
-  ctx.beginPath();ctx.arc(x,y,r+2*ui,0,6.2832);ctx.fillStyle=IS_G[sel]?C_G:C_R;ctx.fill();ctx.lineWidth=2*ui;ctx.strokeStyle='#000';ctx.stroke()}}
+  if(!any)continue;ctx.fillStyle=pass?C_G:C_R;ctx.fill();ctx.lineWidth=stroke;ctx.strokeStyle='rgba(0,0,0,.85)';ctx.stroke()}
+ if(sel>=0){const x=PX[sel]*k+tx,y=PY[sel]*k+ty;const halo=r+Math.max(3,2.2*ui);
+  ctx.beginPath();ctx.arc(x,y,halo,0,6.2832);ctx.lineWidth=Math.max(2,2.2*ui);ctx.strokeStyle='#000';ctx.stroke();ctx.lineWidth=Math.max(1.5,1.5*ui);ctx.strokeStyle='#fff';ctx.stroke();
+  ctx.beginPath();ctx.arc(x,y,r,0,6.2832);ctx.fillStyle=IS_G[sel]?C_G:C_R;ctx.fill();ctx.lineWidth=stroke;ctx.strokeStyle='#000';ctx.stroke()}}
 /* ---------- input ---------- */
 const ptrs=new Map();let gest=null;
 cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});cancelAnimationFrame(anim);
@@ -270,10 +314,10 @@ cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptrs.set
  if(ptrs.size===1)gest={moved:0,t:performance.now(),sx:e.clientX,sy:e.clientY,pinch:false};
  else if(ptrs.size===2){const [a,b]=[...ptrs.values()];gest.pinch=true;gest.d=Math.hypot(a.x-b.x,a.y-b.y);gest.mx=(a.x+b.x)/2;gest.my=(a.y+b.y)/2}});
 cv.addEventListener('pointermove',e=>{const p=ptrs.get(e.pointerId);if(!p)return;const rc=cv.getBoundingClientRect();
- if(ptrs.size===1){const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;gest.moved+=Math.abs(dx)+Math.abs(dy);if(gest.moved>8*ui){tx+=dx;ty+=dy;clampView();draw()}}
+ if(ptrs.size===1){const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;gest.moved+=Math.abs(dx)+Math.abs(dy);if(gest.moved>8*ui){atHome=false;tx+=dx;ty+=dy;clampView();draw()}}
  else if(ptrs.size===2){p.x=e.clientX;p.y=e.clientY;const [a,b]=[...ptrs.values()];const d=Math.hypot(a.x-b.x,a.y-b.y),mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
   const f=d/gest.d;const nk=Math.min(k0*ZMAX,Math.max(k0*.85,k*f)),ff=nk/k;const sx=gest.mx-rc.left,sy=gest.my-rc.top;
-  tx=sx-(sx-tx)*ff+(mx-gest.mx);ty=sy-(sy-ty)*ff+(my-gest.my);k=nk;gest.d=d;gest.mx=mx;gest.my=my;gest.moved+=20;clampView();draw()}});
+  tx=sx-(sx-tx)*ff+(mx-gest.mx);ty=sy-(sy-ty)*ff+(my-gest.my);atHome=false;k=nk;gest.d=d;gest.mx=mx;gest.my=my;gest.moved+=20;clampView();draw()}});
 function up(e){const had=ptrs.has(e.pointerId);const p=ptrs.get(e.pointerId);ptrs.delete(e.pointerId);if(!had||!gest)return;
  if(ptrs.size===0&&e.type==='pointerup'&&!gest.pinch&&gest.moved<=8*ui&&performance.now()-gest.t<700){const rc=cv.getBoundingClientRect();tap(e.clientX-rc.left,e.clientY-rc.top)}
  if(ptrs.size===0)gest=null;else if(ptrs.size===1){const [a]=[...ptrs.values()];gest.pinch=true}}
@@ -292,8 +336,10 @@ function tap(sx,sy){const r=pinR();const tr=Math.max(r+10*ui,26*ui);const hit=[]
  showList(ids,'Hospitals here',extra,'tap');const z=$('zhere');if(z)z.onclick=()=>{zoomAt(sx,sy,Math.min(8,k0*ZMAX/k),true)}}
 $('zi').onclick=()=>zoomAt(W/2,H/2,2,true);$('zo').onclick=()=>zoomAt(W/2,H/2,.5,true);$('zr').onclick=()=>{reset(false)};
 window.addEventListener('resize',resize);
+if(typeof ResizeObserver==='function'){new ResizeObserver(()=>{resize()}).observe($('mapwrap'))}
 window.__dbg={get k(){return k},get k0(){return k0},P,PX,PY,vis:()=>vis,view:()=>({k,tx,ty,W,H}),tap,setRep:i=>{rep=i;refresh()},zoomAt:(x,y,f)=>zoomAt(x,y,f,false),setView:(kk,x,y)=>{k=kk;tx=x;ty=y;draw()},
  selectIdx:i=>{showDetail(i,false)},WB:()=>WB,reg:()=>({L,off})};
 resize();refresh();
+requestAnimationFrame(()=>{resize();draw()});
 })();
 </script></body></html>
